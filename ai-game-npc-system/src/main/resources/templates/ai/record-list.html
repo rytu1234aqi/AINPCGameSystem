@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>AI生成记录</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f5f5f5; }
+        h1 { color: #333; }
+        table { width: 100%; border-collapse: collapse; background: white; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #607D8B; color: white; }
+        tr:hover { background: #f1f1f1; }
+        .btn { padding: 8px 16px; text-decoration: none; color: white; border-radius: 4px; margin-right: 5px; display: inline-block; }
+        .btn-view { background: #607D8B; }
+        .type-quest { color: #E91E63; font-weight: bold; }
+        .type-dialogue { color: #9C27B0; font-weight: bold; }
+        .adopted-yes { color: #4CAF50; }
+        .adopted-no { color: #f44336; }
+        .mb-20 { margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <h1>📝 AI 生成记录</h1>
+    <div class="mb-20">
+        <a href="/" class="btn btn-view" style="background:#666;">返回首页</a>
+    </div>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>生成类型</th>
+            <th>输入内容</th>
+            <th>是否采纳</th>
+            <th>生成时间</th>
+            <th>操作</th>
+        </tr>
+        <tr th:each="r : ${records}">
+            <td th:text="${r.id}"></td>
+            <td>
+                <span th:class="${r.generateType == 'QUEST_STORY'} ? 'type-quest' : 'type-dialogue'"
+                      th:text="${r.generateType == 'QUEST_STORY'} ? '任务剧情' : '对话树'"></span>
+            </td>
+            <td th:text="${r.inputText}"></td>
+            <td>
+                <span th:class="${r.adopted == 1} ? 'adopted-yes' : 'adopted-no'"
+                      th:text="${r.adopted == 1} ? '✓ 已采纳' : '✗ 未采纳'"></span>
+            </td>
+            <td th:text="${r.createTime}"></td>
+            <td>
+                <a th:href="@{/ai/record/{id}(id=${r.id})}" class="btn btn-view">查看详情</a>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

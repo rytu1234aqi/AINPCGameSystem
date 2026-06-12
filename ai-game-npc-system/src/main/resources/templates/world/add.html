@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>新增世界观</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f5f5f5; }
+        .form-container { max-width: 600px; background: white; padding: 30px; border-radius: 8px; }
+        label { display: block; margin-top: 15px; font-weight: bold; }
+        input, textarea { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+        textarea { height: 80px; resize: vertical; }
+        .btn { padding: 12px 24px; border: none; border-radius: 4px; cursor: pointer; margin-top: 20px; }
+        .btn-submit { background: #673AB7; color: white; }
+        .btn-back { background: #ccc; color: #333; text-decoration: none; display: inline-block; margin-left: 10px; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>新增世界观</h1>
+        <form action="/world/add" method="post">
+            <label>世界名称</label>
+            <input type="text" name="name" required>
+
+            <label>时代背景</label>
+            <textarea name="eraBackground"></textarea>
+
+            <label>主要势力</label>
+            <textarea name="mainFactions"></textarea>
+
+            <label>核心冲突</label>
+            <textarea name="coreConflict"></textarea>
+
+            <label>重要地点</label>
+            <textarea name="importantLocations"></textarea>
+
+            <label>历史事件</label>
+            <textarea name="historyEvents"></textarea>
+
+            <label>禁忌设定</label>
+            <textarea name="forbiddenRules"></textarea>
+
+            <label>整体风格</label>
+            <input type="text" name="style">
+
+            <button type="submit" class="btn btn-submit">保存</button>
+            <a href="/world/list" class="btn btn-back">返回</a>
+        </form>
+    </div>
+</body>
+</html>

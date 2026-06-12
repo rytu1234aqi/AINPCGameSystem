@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>对话树生成结果</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f5f5f5; }
+        .result-container { max-width: 700px; background: white; padding: 30px; border-radius: 8px; }
+        h1 { color: #9C27B0; }
+        .npc-line { background: #f3e5f5; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 5px solid #9C27B0; }
+        .choice { background: #e8f5e9; padding: 15px; margin: 10px 0; border-radius: 8px; }
+        .response { background: #fff3e0; padding: 10px; margin: 5px 0 15px 20px; border-radius: 4px; }
+        .btn { padding: 12px 24px; text-decoration: none; color: white; border-radius: 4px; display: inline-block; margin-top: 20px; }
+        .btn-primary { background: #9C27B0; }
+        .btn-back { background: #666; }
+    </style>
+</head>
+<body>
+    <div class="result-container">
+        <h1>✅ 对话树生成成功</h1>
+        <p style="color: #666;">对话树已自动保存到数据库。</p>
+
+        <div class="npc-line">
+            <strong>🎭 NPC 说：</strong>
+            <p th:text="${result.npcLine}" style="font-size: 18px; margin: 10px 0;"></p>
+        </div>
+
+        <h3>💬 玩家选项与回应：</h3>
+        <div th:each="choice, iter : ${result.choices}">
+            <div class="choice">
+                <strong>选项 <span th:text="${iter.index + 1}"></span>：</strong>
+                <span th:text="${choice.choiceText}"></span>
+            </div>
+            <div class="response">
+                <strong>🗨️ NPC 回应：</strong>
+                <span th:text="${choice.npcResponse}"></span>
+            </div>
+        </div>
+
+        <a href="/ai/dialogue-generate" class="btn btn-primary">再生成一个</a>
+        <a href="/" class="btn btn-back">返回首页</a>
+    </div>
+</body>
+</html>

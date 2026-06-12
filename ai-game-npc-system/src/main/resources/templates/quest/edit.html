@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>编辑任务</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f5f5f5; }
+        .form-container { max-width: 600px; background: white; padding: 30px; border-radius: 8px; }
+        label { display: block; margin-top: 15px; font-weight: bold; }
+        input, textarea, select { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+        textarea { height: 80px; resize: vertical; }
+        .btn { padding: 12px 24px; border: none; border-radius: 4px; cursor: pointer; margin-top: 20px; }
+        .btn-submit { background: #2196F3; color: white; }
+        .btn-back { background: #ccc; color: #333; text-decoration: none; display: inline-block; margin-left: 10px; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>编辑任务</h1>
+        <form action="/quest/update" method="post">
+            <input type="hidden" name="id" th:value="${quest.id}">
+
+            <label>任务名称</label>
+            <input type="text" name="title" th:value="${quest.title}" required>
+
+            <label>任务类型</label>
+            <select name="questType">
+                <option value="主线任务" th:selected="${quest.questType == '主线任务'}">主线任务</option>
+                <option value="支线任务" th:selected="${quest.questType == '支线任务'}">支线任务</option>
+                <option value="探索任务" th:selected="${quest.questType == '探索任务'}">探索任务</option>
+                <option value="收集任务" th:selected="${quest.questType == '收集任务'}">收集任务</option>
+                <option value="对话任务" th:selected="${quest.questType == '对话任务'}">对话任务</option>
+                <option value="战斗任务" th:selected="${quest.questType == '战斗任务'}">战斗任务</option>
+            </select>
+
+            <label>任务背景</label>
+            <textarea name="background" th:text="${quest.background}"></textarea>
+
+            <label>任务目标</label>
+            <textarea name="objective" th:text="${quest.objective}"></textarea>
+
+            <label>前置条件</label>
+            <textarea name="preconditionText" th:text="${quest.preconditionText}"></textarea>
+
+            <label>完成条件</label>
+            <textarea name="completionCondition" th:text="${quest.completionCondition}"></textarea>
+
+            <label>失败条件</label>
+            <textarea name="failureCondition" th:text="${quest.failureCondition}"></textarea>
+
+            <label>任务奖励</label>
+            <textarea name="reward" th:text="${quest.reward}"></textarea>
+
+            <label>关联NPC</label>
+            <select name="npcId">
+                <option value="">请选择</option>
+                <option th:each="npc : ${npcList}" th:value="${npc.id}" th:text="${npc.name}" th:selected="${npc.id == quest.npcId}"></option>
+            </select>
+
+            <label>关联世界观</label>
+            <select name="worldId">
+                <option value="">请选择</option>
+                <option th:each="w : ${worldList}" th:value="${w.id}" th:text="${w.name}" th:selected="${w.id == quest.worldId}"></option>
+            </select>
+
+            <button type="submit" class="btn btn-submit">保存修改</button>
+            <a href="/quest/list" class="btn btn-back">返回</a>
+        </form>
+    </div>
+</body>
+</html>
